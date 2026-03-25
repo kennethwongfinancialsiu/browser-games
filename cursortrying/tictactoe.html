@@ -16,57 +16,31 @@
       background: #1a1a2e;
       font-family: 'Segoe UI', sans-serif;
       color: #eee;
+      padding: 24px 16px;
     }
 
     h1 {
       font-size: 2.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.2rem;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #e94560;
     }
 
-    #status {
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-      min-height: 1.5em;
+    h2 {
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
       color: #a8dadc;
+      margin-bottom: 1.4rem;
     }
 
-    #board {
-      display: grid;
-      grid-template-columns: repeat(3, 110px);
-      grid-template-rows: repeat(3, 110px);
-      gap: 8px;
-    }
+    /* ── Screens ── */
+    .screen { display: none; flex-direction: column; align-items: center; }
+    .screen.active { display: flex; }
 
-    .cell {
-      background: #16213e;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-      user-select: none;
-    }
-
-    .cell:hover:not(.taken) {
-      background: #0f3460;
-      transform: scale(1.05);
-    }
-
-    .cell.x { color: #e94560; }
-    .cell.o { color: #a8dadc; }
-
-    .cell.win {
-      background: #0f3460;
-      box-shadow: 0 0 18px rgba(233, 69, 96, 0.6);
-    }
-
-    #restart {
-      margin-top: 2rem;
+    /* ── Buttons ── */
+    .btn {
       padding: 0.7rem 2.2rem;
       font-size: 1rem;
       border: 2px solid #e94560;
@@ -77,121 +51,430 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       transition: background 0.2s, color 0.2s;
+      margin: 0.4rem;
     }
+    .btn:hover { background: #e94560; color: #fff; }
 
-    #restart:hover {
-      background: #e94560;
-      color: #fff;
+    .btn.secondary {
+      border-color: #a8dadc;
+      color: #a8dadc;
     }
+    .btn.secondary:hover { background: #a8dadc; color: #1a1a2e; }
 
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.6rem; }
+
+    /* ── Menu ── */
+    #screen-menu .btn { display: block; width: 220px; margin: 0.4rem auto; }
+
+    /* ── Difficulty ── */
+    #screen-difficulty .diff-btns { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+
+    /* ── Game screen ── */
     #score {
       display: flex;
       gap: 2.5rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       font-size: 1rem;
       color: #888;
     }
-
     #score span { text-align: center; }
     #score strong { display: block; font-size: 1.6rem; color: #eee; }
+
+    #status {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      min-height: 1.4em;
+      color: #a8dadc;
+      text-align: center;
+    }
+
+    #mode-badge {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── Board ── */
+    #board {
+      display: grid;
+      grid-template-columns: repeat(5, 70px);
+      grid-template-rows: repeat(5, 70px);
+      gap: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .cell {
+      background: #16213e;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      user-select: none;
+    }
+
+    .cell:hover:not(.taken) { background: #0f3460; transform: scale(1.05); }
+    .cell.x { color: #e94560; }
+    .cell.o { color: #a8dadc; }
+    .cell.win {
+      background: #0f3460;
+      box-shadow: 0 0 18px rgba(233, 69, 96, 0.6);
+    }
   </style>
 </head>
 <body>
-  <h1>Tic Tac Toe</h1>
 
-  <div id="score">
-    <span>X <strong id="scoreX">0</strong></span>
-    <span>Draws <strong id="scoreDraw">0</strong></span>
-    <span>O <strong id="scoreO">0</strong></span>
+  <!-- ══ SCREEN 1: MENU ══ -->
+  <div class="screen active" id="screen-menu">
+    <h1>Tic Tac Toe</h1>
+    <button class="btn" id="btn-pvp">Play vs Player</button>
+    <button class="btn secondary" id="btn-pvai">Play vs AI</button>
   </div>
 
-  <div id="status">X's turn</div>
-
-  <div id="board">
-    <div class="cell" data-i="0"></div>
-    <div class="cell" data-i="1"></div>
-    <div class="cell" data-i="2"></div>
-    <div class="cell" data-i="3"></div>
-    <div class="cell" data-i="4"></div>
-    <div class="cell" data-i="5"></div>
-    <div class="cell" data-i="6"></div>
-    <div class="cell" data-i="7"></div>
-    <div class="cell" data-i="8"></div>
+  <!-- ══ SCREEN 2: DIFFICULTY SELECT ══ -->
+  <div class="screen" id="screen-difficulty">
+    <h1>Tic Tac Toe</h1>
+    <h2>Choose Difficulty</h2>
+    <div class="diff-btns">
+      <button class="btn" data-diff="easy">Easy</button>
+      <button class="btn" data-diff="medium">Medium</button>
+      <button class="btn" data-diff="hard">Hard</button>
+    </div>
+    <button class="btn secondary" id="btn-back-menu">← Back</button>
   </div>
 
-  <button id="restart">Restart</button>
+  <!-- ══ SCREEN 3: GAME ══ -->
+  <div class="screen" id="screen-game">
+    <h1>Tic Tac Toe</h1>
+    <div id="mode-badge"></div>
+
+    <div id="score">
+      <span>X <strong id="scoreX">0</strong></span>
+      <span>Draws <strong id="scoreDraw">0</strong></span>
+      <span>O <strong id="scoreO">0</strong></span>
+    </div>
+
+    <div id="status"></div>
+    <div id="board"></div>
+
+    <div class="btn-row">
+      <button class="btn" id="btn-restart">Restart</button>
+      <button class="btn secondary" id="btn-to-menu">← Menu</button>
+    </div>
+  </div>
 
   <script>
-    const WINS = [
-      [0,1,2],[3,4,5],[6,7,8],
-      [0,3,6],[1,4,7],[2,5,8],
-      [0,4,8],[2,4,6]
-    ];
+    // ══════════════════════════════════════════
+    //  CONSTANTS & STATE
+    // ══════════════════════════════════════════
+    const SIZE = 5;
+    const WIN_LEN = 4;
+    const DIRS = [[0,1],[1,0],[1,1],[1,-1]]; // horiz, vert, diag, anti-diag
 
-    let board, current, over;
+    let board = [];        // flat Array(25): null | 'X' | 'O'
+    let current = 'X';    // whose turn
+    let gameOver = false;
+    let mode = 'pvp';      // 'pvp' | 'pvai'
+    let difficulty = 'easy'; // 'easy' | 'medium' | 'hard'
     const score = { X: 0, O: 0, Draw: 0 };
 
-    const cells = document.querySelectorAll('.cell');
-    const status = document.getElementById('status');
-
-    function init() {
-      board = Array(9).fill(null);
-      current = 'X';
-      over = false;
-      cells.forEach(c => {
-        c.textContent = '';
-        c.className = 'cell';
-      });
-      status.textContent = "X's turn";
+    // ══════════════════════════════════════════
+    //  SCREEN MANAGEMENT
+    // ══════════════════════════════════════════
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
     }
 
+    // ══════════════════════════════════════════
+    //  BOARD LOGIC
+    // ══════════════════════════════════════════
+
+    /** Reset board state and re-render. */
+    function createBoard() {
+      board = Array(SIZE * SIZE).fill(null);
+      current = 'X';
+      gameOver = false;
+    }
+
+    /** Build the 5×5 grid DOM. */
+    function renderBoard() {
+      const boardEl = document.getElementById('board');
+      boardEl.innerHTML = '';
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.dataset.i = i;
+        cell.addEventListener('click', () => handleMove(i));
+        boardEl.appendChild(cell);
+      }
+    }
+
+    /** Update all cell visuals to match board state. */
+    function syncCells() {
+      document.querySelectorAll('.cell').forEach(cell => {
+        const i = +cell.dataset.i;
+        const val = board[i];
+        cell.textContent = val || '';
+        cell.className = 'cell' + (val ? ` ${val.toLowerCase()} taken` : '');
+      });
+    }
+
+    /** Handle a move at board index i. */
+    function handleMove(i) {
+      if (gameOver || board[i]) return;
+      // In PvAI mode, ignore clicks when it's AI's turn (O)
+      if (mode === 'pvai' && current === 'O') return;
+
+      placeSymbol(i);
+    }
+
+    /** Place current player's symbol and advance game state. */
+    function placeSymbol(i) {
+      board[i] = current;
+      syncCells();
+
+      const result = checkWinner();
+      if (result) {
+        endGame(result.winner, result.cells);
+        return;
+      }
+      if (checkDraw()) {
+        endGame(null, []);
+        return;
+      }
+
+      switchPlayer();
+
+      // Trigger AI move if needed
+      if (mode === 'pvai' && current === 'O' && !gameOver) {
+        setStatus("AI is thinking…");
+        setTimeout(doAIMove, 350);
+      }
+    }
+
+    /** Switch active player and update status. */
+    function switchPlayer() {
+      current = current === 'X' ? 'O' : 'X';
+      const label = mode === 'pvai' && current === 'O' ? "AI's turn" : `${current}'s turn`;
+      setStatus(label);
+    }
+
+    /** Handle end-of-game: highlight, update scores, show result. */
+    function endGame(winner, winCells) {
+      gameOver = true;
+      if (winner) {
+        winCells.forEach(idx => {
+          document.querySelector(`.cell[data-i="${idx}"]`).classList.add('win');
+        });
+        const label = mode === 'pvai' && winner === 'O' ? 'AI wins!' : `${winner} wins!`;
+        setStatus(label);
+        score[winner]++;
+      } else {
+        setStatus("It's a draw!");
+        score.Draw++;
+      }
+      updateScoreDisplay();
+    }
+
+    // ══════════════════════════════════════════
+    //  WIN / DRAW DETECTION
+    // ══════════════════════════════════════════
+
+    /**
+     * Scan all WIN_LEN-length windows in every direction.
+     * Returns { winner, cells } or null.
+     */
     function checkWinner() {
-      for (const [a, b, c] of WINS) {
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-          return { winner: board[a], line: [a, b, c] };
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          for (const [dr, dc] of DIRS) {
+            const idxs = [];
+            for (let k = 0; k < WIN_LEN; k++) {
+              const nr = r + dr * k, nc = c + dc * k;
+              if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) break;
+              const idx = nr * SIZE + nc;
+              if (!board[idx] || (idxs.length > 0 && board[idx] !== board[idxs[0]])) break;
+              idxs.push(idx);
+            }
+            if (idxs.length === WIN_LEN) {
+              return { winner: board[idxs[0]], cells: idxs };
+            }
+          }
         }
       }
-      if (board.every(Boolean)) return { winner: null, line: [] };
       return null;
     }
 
-    function updateScore() {
+    /** Returns true when board is full (and no winner). */
+    function checkDraw() {
+      return board.every(Boolean);
+    }
+
+    // ══════════════════════════════════════════
+    //  AI LOGIC
+    // ══════════════════════════════════════════
+
+    /** Entry point: pick AI move based on difficulty. */
+    function doAIMove() {
+      if (gameOver) return;
+      let move;
+      if (difficulty === 'easy')        move = getRandomMove();
+      else if (difficulty === 'medium') move = getMediumMove();
+      else                              move = getBestMoveMinimax();
+      placeSymbol(move);
+    }
+
+    /** Easy: pick a random empty cell. */
+    function getRandomMove() {
+      const empties = board.reduce((acc, v, i) => { if (!v) acc.push(i); return acc; }, []);
+      return empties[Math.floor(Math.random() * empties.length)];
+    }
+
+    /**
+     * Medium:
+     *  1. Win immediately if possible.
+     *  2. Block opponent's immediate win.
+     *  3. Fall back to random.
+     */
+    function getMediumMove() {
+      return findWinningMove('O') ?? findWinningMove('X') ?? getRandomMove();
+    }
+
+    /**
+     * Try placing `symbol` in each empty cell; return the index that produces
+     * a win, or null if none exists.
+     */
+    function findWinningMove(symbol) {
+      for (let i = 0; i < board.length; i++) {
+        if (board[i]) continue;
+        board[i] = symbol;
+        const win = checkWinner();
+        board[i] = null;
+        if (win) return i;
+      }
+      return null;
+    }
+
+    /**
+     * Hard: Minimax with alpha-beta pruning and depth limit.
+     * Returns the best move index for AI ('O').
+     */
+    function getBestMoveMinimax() {
+      const DEPTH_LIMIT = 6; // keeps response fast on 5×5
+      let bestScore = -Infinity;
+      let bestMove = getRandomMove(); // fallback
+
+      for (let i = 0; i < board.length; i++) {
+        if (board[i]) continue;
+        board[i] = 'O';
+        const s = minimax(board, 0, false, -Infinity, Infinity, DEPTH_LIMIT);
+        board[i] = null;
+        if (s > bestScore) { bestScore = s; bestMove = i; }
+      }
+      return bestMove;
+    }
+
+    /**
+     * Minimax with alpha-beta pruning.
+     * isMaximizing = true  → AI's turn ('O', wants to maximise)
+     * isMaximizing = false → Player's turn ('X', wants to minimise)
+     */
+    function minimax(b, depth, isMaximizing, alpha, beta, limit) {
+      const result = checkWinner();
+      if (result?.winner === 'O') return 10 - depth;  // AI wins sooner = better
+      if (result?.winner === 'X') return depth - 10;  // AI loses later = less bad
+      if (checkDraw() || depth >= limit) return 0;
+
+      if (isMaximizing) {
+        let best = -Infinity;
+        for (let i = 0; i < board.length; i++) {
+          if (board[i]) continue;
+          board[i] = 'O';
+          best = Math.max(best, minimax(board, depth + 1, false, alpha, beta, limit));
+          board[i] = null;
+          alpha = Math.max(alpha, best);
+          if (beta <= alpha) break; // beta cut-off
+        }
+        return best;
+      } else {
+        let best = Infinity;
+        for (let i = 0; i < board.length; i++) {
+          if (board[i]) continue;
+          board[i] = 'X';
+          best = Math.min(best, minimax(board, depth + 1, true, alpha, beta, limit));
+          board[i] = null;
+          beta = Math.min(beta, best);
+          if (beta <= alpha) break; // alpha cut-off
+        }
+        return best;
+      }
+    }
+
+    // ══════════════════════════════════════════
+    //  UI HELPERS
+    // ══════════════════════════════════════════
+
+    function setStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+
+    function updateScoreDisplay() {
       document.getElementById('scoreX').textContent = score.X;
       document.getElementById('scoreO').textContent = score.O;
       document.getElementById('scoreDraw').textContent = score.Draw;
     }
 
-    cells.forEach(cell => {
-      cell.addEventListener('click', () => {
-        const i = +cell.dataset.i;
-        if (over || board[i]) return;
+    function updateModeBadge() {
+      const labels = { pvp: 'Player vs Player', pvai: `Player vs AI — ${difficulty}` };
+      document.getElementById('mode-badge').textContent = labels[mode];
+    }
 
-        board[i] = current;
-        cell.textContent = current;
-        cell.classList.add(current.toLowerCase(), 'taken');
+    /** Start (or restart) a game without changing mode/difficulty/scores. */
+    function startGame() {
+      createBoard();
+      renderBoard();
+      updateModeBadge();
+      updateScoreDisplay();
+      setStatus("X's turn");
+      showScreen('screen-game');
+    }
 
-        const result = checkWinner();
-        if (result) {
-          over = true;
-          if (result.winner) {
-            result.line.forEach(idx => cells[idx].classList.add('win'));
-            status.textContent = `${result.winner} wins!`;
-            score[result.winner]++;
-          } else {
-            status.textContent = "It's a draw!";
-            score.Draw++;
-          }
-          updateScore();
-        } else {
-          current = current === 'X' ? 'O' : 'X';
-          status.textContent = `${current}'s turn`;
-        }
-      });
+    // ══════════════════════════════════════════
+    //  EVENT LISTENERS
+    // ══════════════════════════════════════════
+
+    // Menu
+    document.getElementById('btn-pvp').addEventListener('click', () => {
+      mode = 'pvp';
+      startGame();
+    });
+    document.getElementById('btn-pvai').addEventListener('click', () => {
+      showScreen('screen-difficulty');
     });
 
-    document.getElementById('restart').addEventListener('click', init);
+    // Difficulty select
+    document.querySelectorAll('[data-diff]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = 'pvai';
+        difficulty = btn.dataset.diff;
+        startGame();
+      });
+    });
+    document.getElementById('btn-back-menu').addEventListener('click', () => {
+      showScreen('screen-menu');
+    });
 
-    init();
+    // Game screen
+    document.getElementById('btn-restart').addEventListener('click', startGame);
+    document.getElementById('btn-to-menu').addEventListener('click', () => {
+      showScreen('screen-menu');
+    });
   </script>
 </body>
 </html>
